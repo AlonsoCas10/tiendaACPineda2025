@@ -1,0 +1,40 @@
+drop database if exists bdtienda2025;
+create database if not exists bdtienda2025;
+use bdtienda2025;
+create table contacto
+(id int primary key auto_increment,
+nombre varchar(30) not null,
+apellido varchar(50) not null,
+correo varchar(50) not null,
+telefono varchar(9) not null,
+estadocivil varchar(20) not null,
+fechanac date not null,
+formacompra varchar(30),
+mensaje varchar(200));
+
+delimiter //
+create procedure pa_insertar
+(IN nombre varchar(30) ,
+IN apellido varchar(50) ,
+IN correo varchar(50) ,
+IN telefono varchar(9) ,
+IN estadocivil varchar(20) ,
+IN fechanac date,
+IN formacompra varchar(30),
+IN mensaje varchar(200))
+begin
+	declare total int;
+	select total=count(*) from contacto;
+	set total=total+1;
+	insert into contacto 
+	values(total,nombre,apellido,correo,telefono,estadocivil,fechanac,
+		formacompra, mensaje);
+end//
+
+delimiter ;
+		
+
+
+
+
+
